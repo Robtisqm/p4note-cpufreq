@@ -1,0 +1,4 @@
+# p4note: opening fimc video nodes during udev coldplug hangs in FIMC-IS
+# firmware init (v4l_id times out after 2m59s per device and stalls boot).
+# Skip v4l_id for the camera platform; applications open nodes themselves.
+SUBSYSTEM=="video4linux", KERNELS=="*camera@11800000*", GOTO="persistent_v4l_end"

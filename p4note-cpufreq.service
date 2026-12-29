@@ -1,0 +1,12 @@
+[Unit]
+Description=p4note GPU devfreq (CPU via PPD/tuned)
+After=tuned.service systemd-udev-settle.service
+Wants=tuned.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/p4note-cpufreq.sh
+
+[Install]
+WantedBy=multi-user.target
